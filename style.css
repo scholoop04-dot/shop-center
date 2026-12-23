@@ -1,0 +1,49 @@
+/* ===== style.css : หน้าบัญชี (account.html) และหลังบ้าน (admin.html) ===== */
+
+/* --- สี (แก้ชุดสีที่นี่) --- */
+:root { --bg: #f5efe6; --card: #ebe2d3; --ink: #1c1612; --brown: #6b4a32; --line: #d8cbb6; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #17120e; --card: #241c16; --ink: #f1e8da; --brown: #c9a27c; --line: #3a2f26; }
+}
+
+/* --- พื้นฐาน --- */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 300 16px/1.7 "Noto Sans Thai", system-ui, sans-serif; }
+main { max-width: 1000px; margin: 0 auto; padding: 24px 20px 80px; }
+h1, h2 { font-family: Georgia, serif; font-weight: 500; }
+header {
+  padding: 16px 20px; border-bottom: 1px solid var(--line);
+  font: 500 26px/1 Georgia, serif; letter-spacing: .18em; display: flex; gap: 16px; align-items: center;
+}
+header a { color: inherit; text-decoration: none; font-size: 14px; letter-spacing: 0; font-family: inherit; margin-left: auto; }
+
+/* --- ฟอร์ม --- */
+input, select, textarea, button { font: inherit; color: inherit; }
+input, select, textarea { width: 100%; padding: 9px 11px; background: var(--bg); border: 1px solid var(--line); border-radius: 0; }
+label { display: block; font-size: 14px; margin: 10px 0 3px; }
+
+/* --- ปุ่ม --- */
+.btn { background: var(--ink); color: var(--bg); border: 0; padding: 11px 24px; cursor: pointer; text-decoration: none; display: inline-block; }
+.btn.ghost { background: none; color: var(--ink); border: 1px solid var(--ink); }
+.sm { padding: 5px 11px; font-size: 13px; border: 1px solid var(--line); background: none; cursor: pointer; }
+.sm.on { border-color: var(--ink); background: var(--card); }
+
+/* --- ส่วนประกอบ --- */
+.card { background: var(--card); padding: 16px; margin: 10px 0; }
+.pill { border: 1px solid var(--brown); padding: 0 8px; font-size: 13px; }
+.two   { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.row   { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.row input { width: 90px; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+
+/* --- ข้อความแจ้งเตือนเล็ก --- */
+#toast {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+  background: var(--ink); color: var(--bg); padding: 10px 20px; opacity: 0; transition: .3s; pointer-events: none;
+}
+#toast.on { opacity: 1; }
+
+@media (max-width: 760px) { .two, .stats { grid-template-columns: 1fr; } }

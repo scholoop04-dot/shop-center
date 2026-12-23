@@ -1,0 +1,58 @@
+/* ===== shop.css : เฉพาะหน้าร้าน (ใช้ร่วมกับ home.css) ===== */
+.shop { padding-top: 28px; padding-bottom: 80px; }
+.shop h1 { font-size: clamp(34px, 5vw, 52px); margin: 0 0 20px; }
+.shop h2 { font-size: 26px; margin: 0 0 12px; }
+
+/* --- ฟอร์ม --- */
+input, select, textarea {
+  font: inherit; color: inherit; width: 100%; padding: 10px 12px;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 0;
+}
+label { display: block; font-size: 14px; margin: 12px 0 4px; }
+label.radio { display: flex; gap: 10px; align-items: center; margin: 6px 0; border: 1px solid var(--line); padding: 10px; }
+label.radio input { width: auto; }
+.error { color: #a3352b; font-size: 13px; min-height: 1.2em; }
+.ok { color: var(--brown); }
+@media (prefers-color-scheme: dark) { .error { color: #ff8f84; } }
+
+/* --- ปุ่ม --- */
+.btn.full { width: 100%; text-align: center; }
+.btn[disabled], .sm[disabled] { opacity: .4; cursor: not-allowed; }
+.sm.on { border-color: var(--ink); background: var(--card); }
+
+/* --- เลย์เอาต์ --- */
+.filters { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 10px; margin-bottom: 24px; }
+.two   { display: grid; grid-template-columns: 1fr 1fr;     gap: 40px; }
+.three { display: grid; grid-template-columns: 1.6fr 1fr;   gap: 40px; }
+.options { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* --- รูปย่อในหน้ารายละเอียด --- */
+.thumbs { display: flex; gap: 8px; margin-top: 8px; }
+.thumbs button { width: 70px; aspect-ratio: 1; padding: 0; border: 2px solid transparent; background: var(--card); overflow: hidden; }
+.thumbs button.on { border-color: var(--ink); }
+.thumbs img { width: 100%; height: 100%; object-fit: cover; }
+
+/* --- แถวสินค้าในตะกร้า / กล่องสรุปยอด --- */
+.line { display: flex; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.line .img { width: 64px; flex: none; }
+.line > div { flex: 1; }
+.sum { background: var(--card); padding: 20px; align-self: start; }
+.sum p { display: flex; justify-content: space-between; margin: 6px 0; }
+.sum .total { font-size: 20px; border-top: 1px solid var(--line); padding-top: 10px; }
+
+@media (max-width: 860px) {
+  .filters, .two, .three { grid-template-columns: 1fr; }
+  .nav .l { display: inline; }
+}
+
+/* --- QR PromptPay --- */
+.qr { display: block; margin: 12px 0; border: 1px solid var(--line); background: #fff; }
+
+/* --- รายการโปรด (ปุ่มหัวใจบนการ์ดสินค้า) / รีวิว --- */
+.p { position: relative; }
+.heart {
+  position: absolute; top: 10px; right: 10px; z-index: 2; width: 36px; height: 36px;
+  border-radius: 50%; border: 1px solid var(--line); background: var(--bg); font-size: 18px; line-height: 1;
+}
+.heart.on { color: #c0392b; }
+.stars { color: var(--brown); letter-spacing: 2px; }

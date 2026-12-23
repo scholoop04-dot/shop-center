@@ -1,0 +1,108 @@
+/* ===== home.css : สไตล์หน้าแรก + ส่วนหัว/ท้ายเว็บที่ใช้ร่วมกับหน้าร้าน ===== */
+
+/* --- สี (แก้ชุดสีที่นี่) --- */
+:root {
+  --bg: #f5efe6;      /* พื้นหลังครีม */
+  --card: #ebe2d3;    /* พื้นการ์ด */
+  --ink: #1c1612;     /* ตัวอักษร/ปุ่ม */
+  --brown: #6b4a32;
+  --muted: #8a7660;
+  --line: #d8cbb6;
+  --btn: #1c1612;
+  --btn-text: #f5efe6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17120e; --card: #241c16; --ink: #f1e8da; --brown: #c9a27c;
+    --muted: #a8927a; --line: #3a2f26; --btn: #f1e8da; --btn-text: #17120e;
+  }
+}
+
+/* --- พื้นฐาน --- */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 300 16px/1.7 "Noto Sans Thai", system-ui, sans-serif;
+}
+h1, h2, .logo {
+  font-family: "Cormorant Garamond", "Noto Serif Thai", Georgia, serif;
+  font-weight: 500; line-height: 1.15; margin: 0;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--brown); outline-offset: 3px; }
+.wrap  { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.muted { color: var(--muted); }
+.notice { background: var(--ink); color: var(--bg); font-size: 13px; text-align: center; padding: 6px 12px; }
+
+/* --- ส่วนหัว --- */
+header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+.nav { max-width: 1180px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; gap: 18px; height: 64px; }
+.logo { font-size: 28px; letter-spacing: .18em; margin-right: auto; }
+.nav .l { font-size: 14px; }
+.nav .l:hover { color: var(--brown); }
+
+/* --- ปุ่ม --- */
+.btn { display: inline-block; background: var(--btn); color: var(--btn-text); border: 0; padding: 13px 30px; letter-spacing: .04em; }
+.btn:hover { opacity: .85; }
+.sm { padding: 6px 12px; font-size: 13px; border: 1px solid var(--line); background: none; }
+.sm:hover { border-color: var(--ink); }
+
+/* --- ภาพหลัก (Hero): ข้อความอยู่บน รูปสองรูปเรียงกันด้านล่าง ไม่ครอป ไม่ยืด ภาพคมชัด --- */
+.hero .text { max-width: 1180px; margin: 0 auto; padding: 48px 20px 32px; display: flex; flex-direction: column; gap: 20px; }
+.hero h1 { font-size: clamp(44px, 7vw, 96px); white-space: pre-line; }
+.hero p { max-width: 44ch; margin: 0; }
+.photos { max-width: 1180px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.photos img { width: 100%; height: auto; aspect-ratio: 1300 / 1210; object-fit: cover; display: block; }  /* สัดส่วนเท่ารูปต้นฉบับ */
+
+/* --- ส่วนต่างๆ --- */
+section { padding: 72px 0; }
+section + section { padding-top: 0; }
+h2 { font-size: clamp(30px, 4vw, 46px); margin-bottom: 26px; }
+
+/* --- หมวดหมู่ --- */
+.cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.cat {
+  aspect-ratio: 4 / 3; display: flex; align-items: flex-end; padding: 16px; text-align: left;
+  font: 500 24px/1.2 "Cormorant Garamond", "Noto Sans Thai", serif; color: #fff;
+  border: 2px solid transparent; background: linear-gradient(160deg, var(--c1), var(--c2));
+}
+.cat.on { border-color: var(--ink); outline: 2px solid var(--bg); outline-offset: -6px; }
+
+/* --- การ์ดสินค้า --- */
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.img { aspect-ratio: 3 / 4; position: relative; background: var(--card); overflow: hidden; }
+.img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.noimg { height: 100%; display: grid; place-items: center; text-align: center; padding: 10px; color: var(--muted); font-size: 13px; }
+.tag { position: absolute; top: 10px; left: 10px; background: var(--bg); color: var(--ink); font-size: 12px; padding: 2px 10px; }
+.p h3 { font: 500 20px/1.3 "Cormorant Garamond", "Noto Sans Thai", serif; margin: 10px 0 0; }
+.price s { color: var(--muted); margin-left: 8px; }
+
+/* --- โปรโมชั่น / รีวิว / ท้ายเว็บ --- */
+.promo { background: var(--card); padding: 72px 0; }
+.big { font: 500 clamp(24px, 3vw, 36px)/1.3 "Cormorant Garamond", "Noto Sans Thai", serif; margin: 0 0 24px; }
+.reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.reviews blockquote { margin: 0; border-top: 1px solid var(--brown); padding-top: 14px; }
+footer { background: var(--ink); color: var(--bg); padding: 56px 0 24px; font-size: 14px; }
+footer .cols { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; }
+footer .logo { margin-bottom: 8px; }
+.copy { margin-top: 30px; opacity: .6; }
+
+/* --- ข้อความแจ้งเตือนเล็ก --- */
+#toast {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 9;
+  background: var(--ink); color: var(--bg); padding: 10px 20px; opacity: 0; transition: .3s; pointer-events: none;
+}
+#toast.on { opacity: 1; }
+
+/* --- มือถือ --- */
+@media (max-width: 860px) {
+  .photos { grid-template-columns: 1fr; }          /* รูปเรียงลงมา ใหญ่และคมชัดเต็มจอ */
+  .grid, .cats { grid-template-columns: repeat(2, 1fr); }
+  .reviews, footer .cols { grid-template-columns: 1fr; }
+  .nav .l { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>VELORA | เสื้อผ้าแฟชั่นมินิมอล Modern Minimal Fashion</title>
+<meta name="description" content="VELORA ร้านเสื้อผ้าแฟชั่นออนไลน์สไตล์มินิมอลหรู สำหรับผู้หญิงและผู้ชาย | Modern minimal fashion for women and men.">
+<meta property="og:title" content="VELORA"><meta property="og:image" content="images/hero-women.webp">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" as="image" href="images/hero-men.webp">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+Thai:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+<!-- แถบแจ้งสถานะ (แสดงเมื่อยังไม่ได้ตั้งค่า Supabase หรือโหลดข้อมูลไม่ได้) -->
+<div class="notice" id="status" hidden></div>
+
+<!-- ส่วนหัว: data-t="ชื่อคีย์" = ข้อความจาก texts.js -->
+<header><div class="nav">
+  <a class="logo" href="#top">VELORA</a>
+  <a class="l" href="shop.html" data-t="navShop"></a>
+  <a class="l" href="#cats"     data-t="navCat"></a>
+  <a class="l" href="#best"     data-t="navBest"></a>
+  <a class="l" href="#new"      data-t="navNew"></a>
+  <a class="l" href="#promo"    data-t="navPromo"></a>
+  <button class="sm" id="lang" aria-label="Language">EN</button>
+  <a class="sm" href="account.html" data-t="account"></a>
+</div></header>
+
+<main id="top">
+  <!-- ภาพหลัก: เปลี่ยนรูปโดยวางไฟล์ใหม่ทับใน images/ (ชื่อเดิม) หรือแก้ src และ alt ตรงนี้
+       แนะนำรูปกว้าง 1300px ขึ้นไป สัดส่วนประมาณ 1300x1210 เพื่อให้คมชัดและไม่ถูกครอป -->
+  <section class="hero">
+    <div class="text">
+      <h1 data-t="heroTitle"></h1>
+      <p data-t="heroSub"></p>
+      <div><a class="btn" href="shop.html" data-t="shopNow"></a></div>
+    </div>
+    <div class="photos">
+      <img src="images/hero-men.webp"   width="1300" height="1210" alt="VELORA menswear: white oversized tee" fetchpriority="high" decoding="async">
+      <img src="images/hero-women.webp" width="1300" height="1210" alt="VELORA womenswear: ribbed cami top with denim" decoding="async">
+    </div>
+  </section>
+
+  <section id="cats"><div class="wrap"><h2 data-t="navCat"></h2><div class="cats" id="catList"></div><p class="muted" id="catNote"></p></div></section>
+  <section id="best"><div class="wrap"><h2 data-t="navBest"></h2><div class="grid" id="bestList"></div></div></section>
+  <section id="new"><div class="wrap"><h2 data-t="navNew"></h2><div class="grid" id="newList"></div></div></section>
+
+  <section class="promo" id="promo"><div class="wrap">
+    <h2 data-t="navPromo"></h2><p class="big" id="promoText"></p><a class="btn" href="shop.html" data-t="shopNow"></a>
+  </div></section>
+
+  <section><div class="wrap"><h2 data-t="reviewsTitle"></h2><div class="reviews" id="reviewList"></div></div></section>
+</main>
+
+<footer>
+  <div class="wrap cols"><div><div class="logo">VELORA</div><p data-t="footAbout"></p></div><div id="contact"></div></div>
+  <div class="wrap copy">© VELORA</div>
+</footer>
+<div id="toast"></div>
+
+<!-- ลำดับไฟล์สำคัญ: ค่าตั้งต้น → Supabase → ข้อความ → ตัวช่วย → โค้ดหน้านี้ -->
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="settings.js"></script><script src="texts.js"></script><script src="common.js"></script>
+<script src="home.js"></script>
+</body>
+</html>
